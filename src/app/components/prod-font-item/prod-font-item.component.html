@@ -1,16 +1,21 @@
-<ion-item #filaProducto class="producto-fila" lines="none">
-  <ion-thumbnail slot="start" class="producto-thumb">
-    <img [src]="prod_font.imagen" [alt]="prod_font.nombre" />
-  </ion-thumbnail>
+<div #filaProducto class="producto-swipe-wrapper">
+  <ion-item class="producto-fila" lines="none">
+    <!-- Imagen del producto -->
+    <ion-thumbnail slot="start" class="producto-thumb">
+      <img [src]="prod_font.imagen" [alt]="prod_font.nombre" />
+    </ion-thumbnail>
 
-  <ion-label class="producto-info">
-    <h2 class="producto-nombre">{{ prod_font.nombre }}</h2>
-    <p class="producto-meta">
-      <span>ID: #{{ prod_font.id }}</span> · <span>Cantidad: {{ prod_font.cantidad ?? 0 }}</span>
-    </p>
-  </ion-label>
+    <!-- Datos del producto (Nombre, ID y Cantidad) -->
+    <ion-label class="producto-info">
+      <h2 class="producto-nombre">{{ prod_font.nombre }}</h2>
+      <p class="producto-meta">
+        <span>ID: #{{ prod_font.id }}</span> · <span>Cantidad: {{ prod_font.cantidad ?? 0 }}</span>
+      </p>
+    </ion-label>
 
-  <ion-button slot="end" class="btn-ver" (click)="verProducto(prod_font)">
-    VER
-  </ion-button>
-</ion-item>
+    <!-- Botón de acción -->
+    <ion-button slot="end" class="btn-ver" (click)="verProducto(prod_font)">
+      VER
+    </ion-button>
+  </ion-item>
+</div>
