@@ -41,11 +41,6 @@
    ESTILOS DE LA TARJETA DE PERFIL (CABECERA)
    ========================================================================== */
 
-/**
- * .perfil-columna: 
- * Contenedor principal de la tarjeta superior de bienvenida/perfil.
- * Define la estructura interna, bordes redondeados y la sombra exterior.
- */
 .perfil-columna {
   border-radius: 12px;
   padding: 20px;
@@ -57,14 +52,9 @@
   /* Sombra exterior visible en toda la tarjeta */
   box-shadow: 0 8px 24px rgba(var(--ion-color-secondary-rgb), 0.4) !important;
   overflow: visible !important;
-  margin: 10px; /* Un pequeño margen para que la sombra de los lados no quede pegada a los bordes de la pantalla */
+  margin: 10px;
 }
 
-/**
- * .logo-sombra: 
- * Imagen del logotipo de PuertoFont ubicado dentro de la tarjeta de perfil.
- * Controla sus dimensiones y le aplica una sombra específica centrada en el logo.
- */
 .logo-sombra {
   border-radius: 12px;
   width: 200px;
@@ -74,28 +64,32 @@
   box-shadow: 0 4px 14px rgba(var(--ion-color-secondary-rgb), 0.35);
   margin-bottom: 15px;
 }
+
 /* ==========================================================================
    ESTILOS GLOBALES PARA LAS TARJETAS DE PRODUCTOS
    ========================================================================== */
 
-/**
- * ion-card: 
- * Aplica de forma global esquinas redondeadas y una sombra con el color 
- * secundario a todas las tarjetas de productos de la aplicación.
- */
 ion-card {
   box-shadow: 0 6px 20px rgba(var(--ion-color-secondary-rgb), 0.35) !important;
   border-radius: 12px !important;
 }
+
+/* ==========================================================================
+   ESTILOS GLOBALES PARA OVERLAYS (TOAST Y ALERT)
+   ========================================================================== */
+
+ion-toast {
+  --border-radius: 12px;
+}
+
+ion-alert {
+  --backdrop-opacity: 0.6;
+}
+
 /* ==========================================================================
    ADAPTACIÓN A MODO OSCURO (DARK MODE)
    ========================================================================== */
 
-/**
- * .perfil-columna (Modo Oscuro): 
- * Modifica el fondo de la tarjeta de perfil principal a un tono oscuro (#121212) 
- * y cambia los textos a color blanco cuando el modo oscuro está activo en la app.
- */
 body.dark .perfil-columna,
 html.dark .perfil-columna,
 .ion-palette-dark .perfil-columna {
@@ -105,6 +99,7 @@ html.dark .perfil-columna,
     color: #ffffff !important;
   }
 }
+
 :root {
   /** Font Family **/
   --ion-font-family: 'Inter', sans-serif;

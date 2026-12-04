@@ -1,25 +1,16 @@
-<ion-card>
-  <ion-item>
+<ion-item #filaProducto class="producto-fila" lines="none">
+  <ion-thumbnail slot="start" class="producto-thumb">
+    <img [src]="prod_font.imagen" [alt]="prod_font.nombre" />
+  </ion-thumbnail>
 
-    <ion-thumbnail slot="start">
-      <img [src]="prod_font.imagen" 
-      [alt]="prod_font.nombre"
-      loading="lazy" 
-      />
-    </ion-thumbnail>
+  <ion-label class="producto-info">
+    <h2 class="producto-nombre">{{ prod_font.nombre }}</h2>
+    <p class="producto-meta">
+      <span>ID: #{{ prod_font.id }}</span> · <span>Cantidad: {{ prod_font.cantidad ?? 0 }}</span>
+    </p>
+  </ion-label>
 
-    <!-- <ion-checkbox 
-      slot="start"
-      [checked]="prod_font.cantidad > 0">
-    </ion-checkbox>-->
-
-    <ion-label [class.tachado]="prod_font.cantidad <= 0">
-      {{ prod_font.nombre }}
-    </ion-label>
-    
-    <ion-button (click)="mostrarDetalles()" slot="end">
-      Ver
-    </ion-button>
-    
-  </ion-item>
-</ion-card>
+  <ion-button slot="end" class="btn-ver" (click)="verProducto(prod_font)">
+    VER
+  </ion-button>
+</ion-item>

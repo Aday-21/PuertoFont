@@ -57,3 +57,7 @@
 body.dark {
   @include dark-theme-variables;
 }
+
+ion-input.ion-valid{
+  --highlight-color-valid:var(--ion-color-primary);
+}

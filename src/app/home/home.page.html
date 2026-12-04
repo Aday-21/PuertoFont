@@ -2,16 +2,15 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
     <ion-title>
+      <ion-icon name="list-outline" style="vertical-align: middle; margin-right: 8px;"></ion-icon>
       Lista de Productos
     </ion-title>
 
-    <!-- El contenedor de botones debe ir fuera de ion-title -->
     <ion-buttons slot="end">
       <ion-button routerLink="/ajustes">
         <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
-
   </ion-toolbar>
 </ion-header>
 
@@ -23,26 +22,87 @@
       <ion-col class="perfil-columna">
         <img src="assets/icon/PuertoFont.png" alt="Avatar de usuario" class="logo-sombra"/>
         <p>Este es el texto descriptivo del perfil. Ahora tiene más espacio disponible.</p>
-        <!-- Botón secundario aplicado como pide la tarea -->
-        <ion-button color="secondary">Contactar</ion-button>
+        <ion-button color="secondary" (click)="mostrarAlertaSimple()">Contactar</ion-button>
       </ion-col>
     </ion-row>
   </ion-grid>
 
-  <!-- Mensaje cuando no hay productos -->
-  <div *ngIf="listaDeProductosFont.length === 0" class="mensaje-vacio">
-    <p>Vuelve Pronto!!</p>
-    <p>No hay productos disponibles.</p>
+  <!-- FORMULARIO INTERACTIVO PARA AÑADIR PRODUCTOS -->
+  <ion-list class="ion-margin-bottom">
+    <ion-item>
+      <ion-input
+        label="Nuevo Producto"
+        label-placement="floating"
+        placeholder="¿Qué producto deseas añadir?"
+        [(ngModel)]="nuevoProducto.nombre">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input
+        label="Cantidad"
+        label-placement="floating"
+        type="number"
+        placeholder="Ej. 10"
+        [(ngModel)]="nuevoProducto.cantidad">
+      </ion-input>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" color="secondary" (click)="agregarProducto()" class="ion-margin-bottom">
+    Añadir Producto
+  </ion-button>
+
+  <!-- BOTONES DE OVERLAYS (TOAST Y ALERTAS)
+  <ion-grid class="ion-margin-bottom">
+    <ion-row>
+      <ion-col size="12" size-md="4">
+        <ion-button expand="block" color="primary" (click)="mostrarToast()">Toast</ion-button>
+      </ion-col>
+      <ion-col size="12" size-md="4">
+        <ion-button expand="block" color="secondary" (click)="mostrarAlertaSimple()">Alerta Info</ion-button>
+      </ion-col>
+      <ion-col size="12" size-md="4">
+        <ion-button expand="block" color="primary" (click)="mostrarAlertaConfirmacion()">Alerta Confirmar</ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid> -->
+
+ <!-- SECCIÓN DE CARGA (SKELETON) -->
+  <ion-grid *ngIf="cargando" id="productos-skeleton">
+    <ion-row>
+      <ion-col size="10" size-md="6" size-lg="3" *ngFor="let item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]">
+        <div class="skeleton-fila">
+          <ion-skeleton-text [animated]="true" class="skeleton-thumb"></ion-skeleton-text>
+
+          <div class="skeleton-info">
+            <ion-skeleton-text [animated]="true" class="skeleton-titulo"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" class="skeleton-meta"></ion-skeleton-text>
+          </div>
+
+          <ion-skeleton-text [animated]="true" class="skeleton-btn"></ion-skeleton-text>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- SECCIÓN DE CONTENIDO REAL -->
+  <div *ngIf="!cargando">
+    <div *ngIf="listaDeProductosFont.length === 0" class="mensaje-vacio">
+      <p>Vuelve Pronto!!</p>
+      <p>No hay productos disponibles.</p>
+    </div>
+
+    <ion-grid id="productos">
+      <ion-row>
+        <ion-col size="12" size-md="4" size-lg="3" *ngFor="let prod_font of listaDeProductosFont">
+          <app-prod-font-item
+            [prod_font]="prod_font"
+            (alEliminar)="eliminarProducto($event)">
+          </app-prod-font-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
   </div>
 
-  <!-- Lista de productos -->
-  <ion-grid id="productos">
-    <ion-row>
-      <ion-col size="12" size-md="4" size-lg="3" *ngFor="let prod_font of listaDeProductosFont">
-        <app-prod-font-item
-          [prod_font]="prod_font"> 
-        </app-prod-font-item>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
 </ion-content>

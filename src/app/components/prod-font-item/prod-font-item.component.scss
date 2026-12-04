@@ -1,28 +1,64 @@
-/* ==========================================================================
-   ESTILOS GLOBALES PARA LAS TARJETAS (ion-card)
-   ========================================================================== */
-
-/**
- * ion-card: 
- * Configura el diseño base para todas las tarjetas de la aplicación, 
- * definiendo un fondo oscuro personalizado, el color del texto, esquinas 
- * redondeadas y una sombra sutil para dar profundidad.
- */
-ion-card{
-    background-color: rgb rgb(28, 30, 31);
-    color:  rgb(0, 119, 216);
-    border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+.producto-fila {
+  --background: #121418;
+  --color: #ffffff;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --inner-padding-end: 4px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  touch-action: pan-y;
+  will-change: transform;
 }
-/* ==========================================================================
-   ESTILOS GLOBALES PARA LOS ELEMENTOS DE LISTA O FORMULARIO (ion-item)
-   ========================================================================== */
 
-/**
- * ion-item: 
- * Establece el fondo como transparente para que los elementos internos 
- * se integren perfectamente con el contenedor de la tarjeta.
- */
-ion-item{
-    --background: transparent;
+.producto-thumb {
+  --size: 52px;
+  --border-radius: 8px;
+  background: #ffffff;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.producto-info {
+  margin-left: 12px;
+}
+
+.producto-nombre {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.producto-meta {
+  font-size: 0.82rem;
+  color: #9aa4b2;
+  margin: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+
+  span {
+    display: inline-block;
+  }
+}
+
+.btn-ver {
+  --background: #3b82f6;
+  --background-hover: #2563eb;
+  --color: #ffffff;
+  --border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  min-width: 60px;
+  height: 36px;
 }
