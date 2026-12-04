@@ -16,9 +16,7 @@ import {
   IonInput,
   IonButtons,
   IonIcon,
-  IonCard,
-  IonCardHeader,
-  IonCardContent,
+  IonThumbnail,
   IonSkeletonText,
   ToastController,
   AlertController
@@ -51,15 +49,15 @@ import { ProdFontItemComponent } from '../components/prod-font-item/prod-font-it
     IonInput,
     IonButtons,
     IonIcon,
-    IonCard,
-    IonCardHeader,
-    IonCardContent,
+    IonThumbnail,
     IonSkeletonText,
     ProdFontItemComponent
   ],
 })
 export class HomePage {
   public cargando: boolean = true;
+
+  private readonly imagenPorDefecto = 'https://picsum.photos/seed/new/200/200';
 
   private readonly productosIniciales: ProdFont[] = [
     { id: 1, nombre: "Tuberia de Cobre", cantidad: 10, imagen: "assets/img/tuberia_de_cobre.png" },
@@ -120,7 +118,7 @@ export class HomePage {
     id: 0,
     nombre: "",
     cantidad: null as any,
-    imagen: "https://picsum.photos/seed/new/200/200"
+    imagen: ""
   };
 
   constructor(
@@ -141,15 +139,39 @@ export class HomePage {
     }, 2000);
   }
 
+  // Convierte una imagen seleccionada desde el dispositivo a Data URL para previsualizar y guardar
+  onArchivoImagenSeleccionado(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const archivo = input.files?.[0];
+    if (!archivo) {
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        this.nuevoProducto.imagen = reader.result;
+        this.cdr.detectChanges();
+      }
+    };
+    reader.readAsDataURL(archivo);
+  }
+
   agregarProducto() {
     if (!this.nuevoProducto.nombre || this.nuevoProducto.nombre.trim().length === 0) {
       this.mostrarToast('Escribe un nombre para el producto.', 'warning');
       return;
     }
 
+    const imagenFinal = this.nuevoProducto.imagen?.trim()
+      ? this.nuevoProducto.imagen.trim()
+      : this.imagenPorDefecto;
+
     const productoParaAnadir: ProdFont = {
       ...this.nuevoProducto,
-      id: Date.now()
+      id: Date.now(),
+      cantidad: this.nuevoProducto.cantidad ?? 0,
+      imagen: imagenFinal
     };
 
     this.listaDeProductosFont.unshift(productoParaAnadir);
@@ -159,7 +181,7 @@ export class HomePage {
       id: 0,
       nombre: "",
       cantidad: null as any,
-      imagen: "https://picsum.photos/seed/new/200/200"
+      imagen: ""
     };
   }
 
