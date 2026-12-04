@@ -8,7 +8,13 @@
   margin-bottom: 10px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   touch-action: pan-y;
-  will-change: transform;
+  will-change: transform, box-shadow;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(var(--ion-color-secondary-rgb), 0.28);
+  }
 }
 
 .producto-thumb {
